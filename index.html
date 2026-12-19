@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="金勝翔系統">
+<meta name="theme-color" content="#ffffff">
+<title>金勝翔客戶管理系統</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<!-- 全螢幕外框：系統本體在 Google Apps Script，這裡只負責顯示（沒有 Google 的灰色提示條）。
+     客戶資料不經過這個網頁；這裡只幫系統記住「登入狀態」（iPhone 不讓嵌入的網頁長期存東西）。 -->
+<iframe src="https://script.google.com/macros/s/AKfycbyavFlQsWQ8Q9F2_K_WbWehqc2wMteaa8TGY_4wsNTIGg36OQ4kar3TwnM-9J8h0jOjBA/exec"
+  allow="camera; clipboard-write" title="金勝翔客戶管理系統"></iframe>
+<script>
+// 只接受本系統畫面的網址（換 Google 帳號重裝系統時要改這一行）
+var SYS = 'https://n-tb4d7v263m6sodiqghyjrodzhpizxsvuxnqln3i-0lu-script.googleusercontent.com';
+addEventListener('message', function (e) {
+  if (e.origin !== SYS || !e.data || e.data.ksx !== 1) return;
+  try {
+    if (e.data.t === 'get') e.source.postMessage({ ksx: 1, t: 'token', v: localStorage.getItem('ksx-token') }, e.origin);
+    else if (e.data.t === 'set') { if (e.data.v) localStorage.setItem('ksx-token', String(e.data.v)); else localStorage.removeItem('ksx-token'); }
+  } catch (x) {}
+});
+</script>
+</body>
+</html>
